@@ -1,5 +1,7 @@
 """
-Concessionária — back-end em Python (FastAPI) + banco SQL (SQLite).
+AutoPrime Veículos — back-end em Python (FastAPI) + banco SQL (SQLite).
+
+Autor: Guilherme Broggio Sousa (Morgadoxss).
 
 Arquitetura multi-linguagem do projeto:
   - Front-end: React + TypeScript (pasta frontend/, build servido daqui)

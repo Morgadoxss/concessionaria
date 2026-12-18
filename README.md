@@ -1,8 +1,9 @@
 # AutoPrime Veículos — Concessionária
 
-Site de concessionária de veículos seminovos, refeito a partir de um projeto de
-faculdade com visual profissional e arquitetura multi-linguagem, usando as
-tecnologias do currículo de **Guilherme Broggio Sousa** (estudante de ADS na UMC).
+Site de concessionária de veículos seminovos que refiz a partir de um projeto
+meu de faculdade, com visual profissional e arquitetura multi-linguagem,
+usando as tecnologias que estudo e coloco no meu currículo: React e
+TypeScript no front-end, Python no back-end e SQL no banco de dados.
 
 **Demonstração:** catálogo com busca e filtros, detalhe do veículo, simulador de
 financiamento, agendamento de test drive, formulário de interesse e área de
@@ -79,3 +80,10 @@ com health check em `/api/health`.
 
 > Observação: no plano free do Render o disco é efêmero, então o SQLite volta
 > ao estoque de demonstração a cada restart do serviço.
+
+## Autor
+
+Desenvolvido por **Guilherme Broggio Sousa** ([@Morgadoxss](https://github.com/Morgadoxss)),
+estudante de Análise e Desenvolvimento de Sistemas (ADS) na UMC.
+
+**Site:** https://concessionaria-971d.onrender.com
