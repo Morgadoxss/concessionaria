@@ -10,7 +10,7 @@ import {
   fetchVehicles,
   simulateFinancing
 } from './api'
-import { carPhoto } from './carPhotos'
+import { carGallery, carPhoto } from './carPhotos'
 import type { FiltersMeta, FinancingResult, Lead, TestDrive, Vehicle } from './types'
 
 type View = 'catalogo' | 'financiamento' | 'estoque'
@@ -49,6 +49,11 @@ function CarArt({ vehicle, large = false }: { vehicle: Vehicle; large?: boolean 
         <span className="absolute bottom-2 left-3 rounded bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-[#3A4150]">
           {vehicle.color}
         </span>
+        {carGallery(vehicle.brand, vehicle.model).length > 1 && (
+          <span className="absolute bottom-2 right-3 rounded bg-black/65 px-2 py-0.5 text-[11px] font-bold text-white">
+            {carGallery(vehicle.brand, vehicle.model).length} fotos
+          </span>
+        )}
       </div>
     )
   }
@@ -552,22 +557,75 @@ function DetailModal({
   onFinancing: (v: Vehicle) => void
   onTestDrive: (v: Vehicle) => void
 }) {
+  const photos = carGallery(vehicle.brand, vehicle.model)
+  const [photoIdx, setPhotoIdx] = useState(0)
+  const current = photos[Math.min(photoIdx, Math.max(photos.length - 1, 0))]
+  const go = (dir: number) =>
+    setPhotoIdx((i) => (i + dir + photos.length) % photos.length)
   return (
     <ModalShell title={`${vehicle.brand} ${vehicle.model}`} onClose={onClose}>
       <div className="-mx-5 -mt-5">
-        <CarArt vehicle={vehicle} large />
+        {current ? (
+          <div className="relative overflow-hidden bg-[#E9EBEF]">
+            <img
+              key={current.src960}
+              src={current.src960}
+              alt={`${vehicle.brand} ${vehicle.model} — ${current.label}`}
+              className="h-64 w-full object-cover sm:h-80"
+            />
+            <span className="absolute bottom-3 left-3 rounded bg-black/65 px-2.5 py-1 text-xs font-bold text-white">
+              {current.label}
+            </span>
+            {photos.length > 1 && (
+              <>
+                <span className="absolute bottom-3 right-3 rounded bg-black/65 px-2.5 py-1 text-xs font-bold text-white">
+                  {photoIdx + 1} / {photos.length}
+                </span>
+                <button
+                  onClick={() => go(-1)}
+                  aria-label="Foto anterior"
+                  className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-extrabold text-[#101318] shadow"
+                >
+                  ‹
+                </button>
+                <button
+                  onClick={() => go(1)}
+                  aria-label="Próxima foto"
+                  className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-extrabold text-[#101318] shadow"
+                >
+                  ›
+                </button>
+              </>
+            )}
+          </div>
+        ) : (
+          <CarArt vehicle={vehicle} large />
+        )}
       </div>
-      {carPhoto(vehicle.brand, vehicle.model) && (
+      {photos.length > 1 && (
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          {photos.map((ph, i) => (
+            <button
+              key={ph.src500 + i}
+              onClick={() => setPhotoIdx(i)}
+              aria-label={`Ver foto: ${ph.label}`}
+              className={`relative shrink-0 overflow-hidden rounded-lg border-2 ${
+                i === photoIdx ? 'border-[#C9A227]' : 'border-transparent opacity-75'
+              }`}
+            >
+              <img src={ph.src500} alt="" loading="lazy" className="h-16 w-24 object-cover" />
+              <span className="absolute inset-x-0 bottom-0 bg-black/60 px-1 py-0.5 text-[10px] font-bold text-white">
+                {ph.label}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      {current && (
         <p className="mt-2 text-right text-[11px] text-[#8A919E]">
-          Foto ilustrativa do modelo:{' '}
-          <a
-            href={carPhoto(vehicle.brand, vehicle.model)!.page}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-2"
-          >
-            {carPhoto(vehicle.brand, vehicle.model)!.artist} ·{' '}
-            {carPhoto(vehicle.brand, vehicle.model)!.license} · Wikimedia Commons
+          Fotos ilustrativas do modelo:{' '}
+          <a href={current.page} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            {current.artist} · {current.license} · {current.source}
           </a>
         </p>
       )}

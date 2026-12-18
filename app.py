@@ -136,14 +136,57 @@ SEED_VEHICLES = [
     ("Nissan", "Kicks", "Exclusive", 2023, 134900, 22100, "Flex", "Automático CVT", "Cinza Grafite", "#374151", "SUV", "1.6 113 cv", 4,
      "SUV confortável e econômico, visão 360° e som Bose.",
      ["Visão 360°", "Som Bose", "Alerta de ponto cego", "Chave inteligente"], 0),
+    ("Fiat", "Strada", "Volcano CD 1.3", 2024, 119900, 15200, "Flex", "Manual", "Prata Bari", "#9CA3AF", "Picape", "1.3 Firefly 107 cv", 4,
+     "Picape cabine dupla mais vendida do Brasil, caçamba prática e baixo consumo.",
+     ["Central multimídia 7\"", "Câmera de ré", "Capota marítima", "Controle de tração"], 1),
+    ("Fiat", "Toro", "Volcano 1.3 Turbo", 2023, 164900, 31400, "Flex", "Automático", "Cinza Granite", "#4B5563", "Picape", "1.3 Turbo 185 cv", 4,
+     "Picape média confortável como SUV, com caçamba espaçosa e revisões na Fiat.",
+     ["Multimídia 10,1\"", "Bancos em couro", "Carregador por indução", "Sensor dianteiro e traseiro"], 1),
+    ("Toyota", "Corolla Cross", "XRX Hybrid", 2024, 199900, 11800, "Híbrido", "Automático CVT", "Vermelho Granada", "#9B2226", "SUV", "1.8 Hybrid 122 cv", 4,
+     "SUV híbrido econômico, garantia Toyota e pacote completo de segurança.",
+     ["Toyota Safety Sense", "Multimídia 9\"", "Bancos em couro", "Piloto automático adaptativo"], 1),
+    ("Honda", "HR-V", "EXL Sensing", 2023, 154900, 26900, "Flex", "Automático CVT", "Preto Cristal", "#171A21", "SUV", "1.5 Turbo 177 cv", 4,
+     "SUV turbo com Honda Sensing e interior espaçoso, único dono.",
+     ["Honda Sensing", "Multimídia 8\"", "Bancos em couro", "Câmera de ré multivisão"], 0),
+    ("Chevrolet", "Tracker", "Premier 1.2 Turbo", 2023, 139900, 24100, "Flex", "Automático", "Azul Seeker", "#2456A6", "SUV", "1.2 Turbo 133 cv", 4,
+     "SUV turbo completo com teto panorâmico e Wi-Fi nativo.",
+     ["Teto solar panorâmico", "Wi-Fi nativo", "Alerta de ponto cego", "Carregador por indução"], 0),
+    ("Jeep", "Renegade", "Longitude T270", 2023, 134900, 29800, "Flex", "Automático", "Vermelho Colorado", "#B91C1C", "SUV", "1.3 Turbo 185 cv", 4,
+     "SUV compacto turbo com visual Jeep e ótimo desempenho na cidade e estrada.",
+     ["Multimídia 8,4\"", "Câmera de ré", "Freio de estacionamento eletrônico", "Rodas de liga leve"], 0),
+    ("Fiat", "Mobi", "Like 1.0", 2023, 61900, 21300, "Flex", "Manual", "Vermelho Monte Carlo", "#B91C1C", "Hatch", "1.0 Firefly 75 cv", 4,
+     "Compacto econômico e fácil de estacionar, ideal para o dia a dia.",
+     ["Ar-condicionado", "Direção elétrica", "Vidros e travas elétricas"], 0),
+    ("Fiat", "Cronos", "Precision 1.3", 2023, 84900, 18700, "Flex", "Automático CVT", "Prata Bari", "#9CA3AF", "Sedã", "1.3 Firefly 107 cv", 4,
+     "Sedã compacto com porta-malas grande e câmbio CVT econômico.",
+     ["Multimídia 7\"", "Câmera de ré", "Piloto automático", "Chave presencial"], 0),
+    ("Volkswagen", "Virtus", "Highline 200 TSI", 2023, 117900, 22500, "Flex", "Automático", "Cinza Platinum", "#6B7280", "Sedã", "1.0 TSI 128 cv", 4,
+     "Sedã turbo espaçoso, painel digital e porta-malas de 521 litros.",
+     ["Painel digital", "Multimídia VW Play", "ACC", "Sensor de estacionamento"], 0),
+    ("Volkswagen", "Nivus", "Highline 200 TSI", 2024, 132900, 9600, "Flex", "Automático", "Azul Titan", "#1D4E89", "SUV", "1.0 TSI 128 cv", 4,
+     "SUV cupê seminovo, visual moderno e pacote completo de tecnologia.",
+     ["Painel digital", "ACC", "Multimídia VW Play", "Carregador por indução"], 1),
+    ("Fiat", "Pulse", "Impetus 1.0 Turbo", 2023, 112900, 26400, "Flex", "Automático CVT", "Cinza Strato", "#4B5563", "SUV", "1.0 Turbo 130 cv", 4,
+     "SUV compacto turbo com visual esportivo e ótimo custo-benefício.",
+     ["Multimídia 10,1\"", "Câmera de ré", "Freio de mão eletrônico", "Rodas de liga leve"], 0),
+    ("Chevrolet", "S10", "High Country 2.8 Diesel", 2022, 249900, 48700, "Diesel", "Automático", "Preto Ouro Negro", "#171A21", "Picape", "2.8 Turbo Diesel 200 cv", 4,
+     "Picape diesel topo de linha, 4x4, revisada e pronta para qualquer terreno.",
+     ["Tração 4x4", "Bancos em couro", "Alerta de colisão", "Capota marítima"], 1),
+    ("Volkswagen", "Saveiro", "Extreme CD 1.6", 2023, 104900, 19800, "Flex", "Manual", "Branco Cristal", "#EDEFF2", "Picape", "1.6 MSI 116 cv", 2,
+     "Picape compacta cabine dupla, versátil para trabalho e lazer.",
+     ["Multimídia", "Capota marítima", "Sensor de estacionamento", "Rodas de liga leve"], 0),
 ]
 
 
 def init_db() -> None:
     with get_db() as conn:
         conn.executescript(SCHEMA)
-        count = conn.execute("SELECT COUNT(*) AS total FROM vehicles").fetchone()["total"]
-        if count == 0:
+        existing = {
+            (r["brand"], r["model"], r["version"])
+            for r in conn.execute("SELECT brand, model, version FROM vehicles")
+        }
+        missing = [row for row in SEED_VEHICLES if (row[0], row[1], row[2]) not in existing]
+        if missing:
             conn.executemany(
                 """
                 INSERT INTO vehicles
@@ -154,7 +197,7 @@ def init_db() -> None:
                 """,
                 [
                     (*row[:14], json.dumps(row[14], ensure_ascii=False), row[15])
-                    for row in SEED_VEHICLES
+                    for row in missing
                 ],
             )
 

@@ -1,6 +1,7 @@
 /* Fotos reais dos modelos, de licença livre (Wikimedia Commons).
    Crédito de cada autor aparece no detalhe do veículo. */
-export interface CarPhoto { src500: string; src960: string; page: string; artist: string; license: string }
+export interface CarPhoto { src500: string; src960: string; page: string; artist: string; license: string; source?: string }
+export interface GalleryPhoto extends CarPhoto { label: string }
 
 export const CAR_PHOTOS: Record<string, CarPhoto> = {
   'Toyota Corolla': {
@@ -101,6 +102,80 @@ export const CAR_PHOTOS: Record<string, CarPhoto> = {
     artist: 'Captainmorlypogi1959',
     license: 'CC BY-SA 4.0'
   },
+  'Fiat Strada': {
+    src500: 'https://images.pexels.com/photos/27310363/pexels-photo-27310363/free-photo-of-fiat-strada.jpeg?auto=compress&cs=tinysrgb&w=500',
+    src960: 'https://images.pexels.com/photos/27310363/pexels-photo-27310363/free-photo-of-fiat-strada.jpeg?auto=compress&cs=tinysrgb&w=960',
+    page: 'https://www.pexels.com/photo/fiat-strada-27310363/',
+    artist: 'Shanai Edelberg',
+    license: 'Licença Pexels',
+    source: 'Pexels'
+  },
+  'Toyota Corolla Cross': {
+    src500: 'https://images.pexels.com/photos/14825003/pexels-photo-14825003.jpeg?auto=compress&cs=tinysrgb&w=500',
+    src960: 'https://images.pexels.com/photos/14825003/pexels-photo-14825003.jpeg?auto=compress&cs=tinysrgb&w=960',
+    page: 'https://www.pexels.com/photo/a-parked-red-toyota-corolla-cross-14825003/',
+    artist: 'Xuân Thống Trần',
+    license: 'Licença Pexels',
+    source: 'Pexels'
+  },
+  'Honda HR-V': {
+    src500: 'https://images.pexels.com/photos/20796213/pexels-photo-20796213/free-photo-of-black-honda-hr-v.jpeg?auto=compress&cs=tinysrgb&w=500',
+    src960: 'https://images.pexels.com/photos/20796213/pexels-photo-20796213/free-photo-of-black-honda-hr-v.jpeg?auto=compress&cs=tinysrgb&w=960',
+    page: 'https://www.pexels.com/photo/black-honda-hr-v-20796213/',
+    artist: 'Toàn Văn',
+    license: 'Licença Pexels',
+    source: 'Pexels'
+  },
+  'Jeep Renegade': {
+    src500: 'https://images.pexels.com/photos/13674048/pexels-photo-13674048.jpeg?auto=compress&cs=tinysrgb&w=500',
+    src960: 'https://images.pexels.com/photos/13674048/pexels-photo-13674048.jpeg?auto=compress&cs=tinysrgb&w=960',
+    page: 'https://www.pexels.com/photo/orange-jeep-parked-on-gray-asphalt-road-13674048/',
+    artist: 'Deane Bayas',
+    license: 'Licença Pexels',
+    source: 'Pexels'
+  },
 }
 
 export const carPhoto = (brand: string, model: string) => CAR_PHOTOS[`${brand} ${model}`]
+
+/* Fotos extras da galeria (além da foto principal), mesmo modelo,
+   de bancos livres. Interior/painel/porta-malas identificados por modelo
+   são raros nesses bancos; entram só fotos confirmadas do modelo. */
+const GALLERY_EXTRAS: Record<string, GalleryPhoto[]> = {
+  'Toyota Corolla': [
+    { label: 'Lateral', src500: 'https://images.pexels.com/photos/37620310/pexels-photo-37620310/free-photo-of-white-toyota-corolla-on-beachfront.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/37620310/pexels-photo-37620310/free-photo-of-white-toyota-corolla-on-beachfront.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/white-toyota-corolla-on-beachfront-37620310/', artist: 'Mumtaz Niazi', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+  'Honda Civic': [
+    { label: 'Traseira', src500: 'https://images.pexels.com/photos/13118999/pexels-photo-13118999.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/13118999/pexels-photo-13118999.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/black-car-on-the-road-13118999/', artist: 'Denniz Futalan', license: 'Licença Pexels', source: 'Pexels' },
+    { label: 'Lateral', src500: 'https://images.pexels.com/photos/6894433/pexels-photo-6894433.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/6894433/pexels-photo-6894433.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/a-blue-honda-civic-6894433/', artist: 'Sebastian Pichard', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+  'Toyota Hilux': [
+    { label: 'Lateral', src500: 'https://images.pexels.com/photos/18240251/pexels-photo-18240251/free-photo-of-black-toyota-hilux-pickup-truck-in-the-parking-lot.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/18240251/pexels-photo-18240251/free-photo-of-black-toyota-hilux-pickup-truck-in-the-parking-lot.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/black-toyota-hilux-pickup-truck-in-the-parking-lot-18240251/', artist: 'Mohsin Mirza', license: 'Licença Pexels', source: 'Pexels' },
+    { label: 'Traseira', src500: 'https://images.pexels.com/photos/20323014/pexels-photo-20323014/free-photo-of-toyota-hilux-near-building.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/20323014/pexels-photo-20323014/free-photo-of-toyota-hilux-near-building.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/toyota-hilux-near-building-20323014/', artist: 'Ton Souza', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+  'Volkswagen Polo': [
+    { label: 'Lateral', src500: 'https://images.pexels.com/photos/27533382/pexels-photo-27533382/free-photo-of-modern-volkswagen-polo-on-sunset-road.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/27533382/pexels-photo-27533382/free-photo-of-modern-volkswagen-polo-on-sunset-road.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/modern-volkswagen-polo-on-sunset-road-27533382/', artist: 'Andrea Prochilo', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+  'Ford Ranger': [
+    { label: 'Exterior', src500: 'https://images.pexels.com/photos/16058145/pexels-photo-16058145/free-photo-of-ford-ranger-pick-up-truck.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/16058145/pexels-photo-16058145/free-photo-of-ford-ranger-pick-up-truck.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/ford-ranger-pick-up-truck-16058145/', artist: 'Alimurat Üral', license: 'Licença Pexels', source: 'Pexels' },
+    { label: 'Traseira', src500: 'https://images.pexels.com/photos/16058146/pexels-photo-16058146/free-photo-of-back-view-of-ford-ranger.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/16058146/pexels-photo-16058146/free-photo-of-back-view-of-ford-ranger.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/back-view-of-ford-ranger-16058146/', artist: 'Alimurat Üral', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+  'Fiat Strada': [
+    { label: 'Exterior', src500: 'https://images.pexels.com/photos/27310362/pexels-photo-27310362/free-photo-of-fiat-strada.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/27310362/pexels-photo-27310362/free-photo-of-fiat-strada.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/fiat-strada-27310362/', artist: 'Shanai Edelberg', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+  'Honda HR-V': [
+    { label: 'Exterior', src500: 'https://images.pexels.com/photos/16816785/pexels-photo-16816785/free-photo-of-honda-hr-v-at-dusk.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/16816785/pexels-photo-16816785/free-photo-of-honda-hr-v-at-dusk.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/honda-hr-v-at-dusk-16816785/', artist: 'Nithula Perera', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+  'Jeep Renegade': [
+    { label: 'Detalhe', src500: 'https://images.pexels.com/photos/18383585/pexels-photo-18383585/free-photo-of-close-up-of-black-jeep-renegade.jpeg?auto=compress&cs=tinysrgb&w=500', src960: 'https://images.pexels.com/photos/18383585/pexels-photo-18383585/free-photo-of-close-up-of-black-jeep-renegade.jpeg?auto=compress&cs=tinysrgb&w=960', page: 'https://www.pexels.com/photo/close-up-of-black-jeep-renegade-18383585/', artist: 'Engin Akyurt', license: 'Licença Pexels', source: 'Pexels' },
+  ],
+}
+
+export const carGallery = (brand: string, model: string): GalleryPhoto[] => {
+  const key = `${brand} ${model}`
+  const main = CAR_PHOTOS[key]
+  const extras = GALLERY_EXTRAS[key] ?? []
+  return main
+    ? [{ ...main, source: main.source ?? 'Wikimedia Commons', label: 'Exterior' }, ...extras]
+    : extras
+}

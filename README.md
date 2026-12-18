@@ -26,7 +26,7 @@ Navegador ── React/TypeScript ──► /api/* ── FastAPI (Python) ─�
 
 ## Funcionalidades
 
-- **Catálogo** com 14 veículos de demonstração (seed fictício), busca por texto e
+- **Catálogo** com 27 veículos de demonstração (seed fictício), busca por texto e
   filtros combináveis de marca, categoria, combustível, faixa de preço e ano,
   com ordenação por preço, ano e quilometragem — tudo filtrado no SQL.
 - **Detalhe do veículo** com especificações completas e equipamentos.
