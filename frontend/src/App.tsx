@@ -10,6 +10,7 @@ import {
   fetchVehicles,
   simulateFinancing
 } from './api'
+import { carPhoto } from './carPhotos'
 import type { FiltersMeta, FinancingResult, Lead, TestDrive, Vehicle } from './types'
 
 type View = 'catalogo' | 'financiamento' | 'estoque'
@@ -33,6 +34,24 @@ const BODY_PATHS: Record<string, string> = {
 }
 
 function CarArt({ vehicle, large = false }: { vehicle: Vehicle; large?: boolean }) {
+  const photo = carPhoto(vehicle.brand, vehicle.model)
+  if (photo) {
+    return (
+      <div className={`relative overflow-hidden bg-[#E9EBEF] ${large ? 'h-56 sm:h-72' : 'h-44'}`}>
+        <img
+          src={photo.src500}
+          srcSet={`${photo.src500} 500w, ${photo.src960} 960w`}
+          sizes={large ? '(max-width: 640px) 100vw, 720px' : '(max-width: 640px) 100vw, 420px'}
+          alt={`${vehicle.brand} ${vehicle.model} ${vehicle.version}`}
+          loading={large ? 'eager' : 'lazy'}
+          className="h-full w-full object-cover"
+        />
+        <span className="absolute bottom-2 left-3 rounded bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-[#3A4150]">
+          {vehicle.color}
+        </span>
+      </div>
+    )
+  }
   const path = BODY_PATHS[vehicle.category] ?? BODY_PATHS.Hatch
   return (
     <div
@@ -538,6 +557,20 @@ function DetailModal({
       <div className="-mx-5 -mt-5">
         <CarArt vehicle={vehicle} large />
       </div>
+      {carPhoto(vehicle.brand, vehicle.model) && (
+        <p className="mt-2 text-right text-[11px] text-[#8A919E]">
+          Foto ilustrativa do modelo:{' '}
+          <a
+            href={carPhoto(vehicle.brand, vehicle.model)!.page}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2"
+          >
+            {carPhoto(vehicle.brand, vehicle.model)!.artist} ·{' '}
+            {carPhoto(vehicle.brand, vehicle.model)!.license} · Wikimedia Commons
+          </a>
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-[#5B6472]">{vehicle.version}</p>
