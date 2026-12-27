@@ -14,24 +14,57 @@ Rodar local:
     uvicorn app:app --reload
 """
 
+import datetime
+import hmac
 import json
 import math
 import os
+import re
 import sqlite3
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("DATABASE_PATH", BASE_DIR / "concessionaria.db"))
 FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 
-app = FastAPI(title="Concessionária API", version="1.0.0")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Concessionária API", version="1.0.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+
+def require_admin(request: Request) -> None:
+    """Protege rotas administrativas quando ADMIN_TOKEN estiver definido no ambiente."""
+    admin_token = os.environ.get("ADMIN_TOKEN", "").strip()
+    if not admin_token:
+        return
+    header_token = request.headers.get("x-admin-token", "").strip()
+    auth_header = request.headers.get("authorization", "").strip()
+    bearer_token = (
+        auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else ""
+    )
+    candidate = header_token or bearer_token
+    if not candidate or not hmac.compare_digest(candidate, admin_token):
+        raise HTTPException(status_code=401, detail="Acesso administrativo não autorizado")
 
 
 # --------------------------------------------------------------------------
@@ -39,8 +72,9 @@ app = FastAPI(title="Concessionária API", version="1.0.0")
 # --------------------------------------------------------------------------
 @contextmanager
 def get_db():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA foreign_keys = ON")
     try:
         yield conn
@@ -89,6 +123,16 @@ CREATE TABLE IF NOT EXISTS leads (
     message    TEXT    NOT NULL DEFAULT '',
     created_at TEXT    NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_vehicles_brand ON vehicles(brand);
+CREATE INDEX IF NOT EXISTS idx_vehicles_category ON vehicles(category);
+CREATE INDEX IF NOT EXISTS idx_vehicles_price ON vehicles(price);
+CREATE INDEX IF NOT EXISTS idx_test_drives_vehicle_id ON test_drives(vehicle_id);
 """
 
 # Estoque fictício de demonstração (marcas/modelos reais, dados inventados).
@@ -181,25 +225,24 @@ SEED_VEHICLES = [
 def init_db() -> None:
     with get_db() as conn:
         conn.executescript(SCHEMA)
-        existing = {
-            (r["brand"], r["model"], r["version"])
-            for r in conn.execute("SELECT brand, model, version FROM vehicles")
-        }
-        missing = [row for row in SEED_VEHICLES if (row[0], row[1], row[2]) not in existing]
-        if missing:
-            conn.executemany(
-                """
-                INSERT INTO vehicles
-                    (brand, model, version, year, price, km, fuel, transmission,
-                     color, color_hex, category, engine, doors, description,
-                     features, featured)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                [
-                    (*row[:14], json.dumps(row[14], ensure_ascii=False), row[15])
-                    for row in missing
-                ],
-            )
+        seeded = conn.execute("SELECT value FROM meta WHERE key = 'seeded'").fetchone()
+        if not seeded:
+            count = conn.execute("SELECT COUNT(*) AS total FROM vehicles").fetchone()["total"]
+            if count == 0:
+                conn.executemany(
+                    """
+                    INSERT INTO vehicles
+                        (brand, model, version, year, price, km, fuel, transmission,
+                         color, color_hex, category, engine, doors, description,
+                         features, featured)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    [
+                        (*row[:14], json.dumps(row[14], ensure_ascii=False), row[15])
+                        for row in SEED_VEHICLES
+                    ],
+                )
+            conn.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('seeded', '1')")
 
 
 def vehicle_to_dict(row: sqlite3.Row) -> dict:
@@ -225,7 +268,7 @@ class VehicleIn(BaseModel):
     fuel: str = Field(min_length=1, max_length=30)
     transmission: str = Field(min_length=1, max_length=40)
     color: str = Field(min_length=1, max_length=40)
-    color_hex: str = Field(default="#3B4252", max_length=9)
+    color_hex: str = Field(default="#3B4252", pattern=r"^#[0-9a-fA-F]{6}$")
     category: str = Field(min_length=1, max_length=30)
     engine: str = Field(default="", max_length=60)
     doors: int = Field(default=4, ge=2, le=6)
@@ -244,8 +287,21 @@ class TestDriveIn(BaseModel):
     vehicle_id: int
     name: str = Field(min_length=2, max_length=100)
     phone: str = Field(min_length=8, max_length=30)
-    date: str = Field(min_length=8, max_length=10)
-    time: str = Field(min_length=4, max_length=5)
+    date: str = Field(min_length=10, max_length=10)
+    time: str = Field(min_length=5, max_length=5)
+
+    @field_validator("date")
+    @classmethod
+    def validate_date(cls, value: str) -> str:
+        datetime.date.fromisoformat(value)
+        return value
+
+    @field_validator("time")
+    @classmethod
+    def validate_time(cls, value: str) -> str:
+        if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", value):
+            raise ValueError("Horário inválido; use o formato HH:MM")
+        return value
 
 
 class LeadIn(BaseModel):
@@ -258,11 +314,6 @@ class LeadIn(BaseModel):
 # --------------------------------------------------------------------------
 # API
 # --------------------------------------------------------------------------
-@app.on_event("startup")
-def on_startup() -> None:
-    init_db()
-
-
 @app.get("/api/health")
 def health():
     with get_db() as conn:
@@ -366,7 +417,7 @@ def get_vehicle(vehicle_id: int):
     return vehicle_to_dict(row)
 
 
-@app.post("/api/vehicles", status_code=201)
+@app.post("/api/vehicles", status_code=201, dependencies=[Depends(require_admin)])
 def create_vehicle(payload: VehicleIn):
     with get_db() as conn:
         cursor = conn.execute(
@@ -390,7 +441,7 @@ def create_vehicle(payload: VehicleIn):
     return vehicle_to_dict(row)
 
 
-@app.delete("/api/vehicles/{vehicle_id}")
+@app.delete("/api/vehicles/{vehicle_id}", dependencies=[Depends(require_admin)])
 def delete_vehicle(vehicle_id: int):
     with get_db() as conn:
         cursor = conn.execute("DELETE FROM vehicles WHERE id = ?", (vehicle_id,))
@@ -451,7 +502,7 @@ def create_test_drive(payload: TestDriveIn):
     }
 
 
-@app.get("/api/test-drives")
+@app.get("/api/test-drives", dependencies=[Depends(require_admin)])
 def list_test_drives():
     with get_db() as conn:
         rows = conn.execute(
@@ -485,7 +536,7 @@ def create_lead(payload: LeadIn):
     return {"ok": True, "id": cursor.lastrowid}
 
 
-@app.get("/api/leads")
+@app.get("/api/leads", dependencies=[Depends(require_admin)])
 def list_leads():
     with get_db() as conn:
         rows = conn.execute(
@@ -512,10 +563,11 @@ if FRONTEND_DIST.exists():
     def serve_frontend(full_path: str):
         if full_path.startswith("api/"):
             return JSONResponse(status_code=404, content={"detail": "Rota não encontrada"})
-        candidate = FRONTEND_DIST / full_path
-        if full_path and candidate.is_file():
+        dist_root = FRONTEND_DIST.resolve()
+        candidate = (dist_root / full_path).resolve()
+        if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(FRONTEND_DIST / "index.html")
+        return FileResponse(dist_root / "index.html")
 else:
 
     @app.get("/")
