@@ -80,10 +80,15 @@ com health check em `/api/health`.
 
 > Observação: no plano free do Render o disco é efêmero, então o SQLite volta
 > ao estoque de demonstração a cada restart do serviço.
+>
+> **Segurança opcional:** defina a variável de ambiente `ADMIN_TOKEN` para exigir
+> `X-Admin-Token` ou `Authorization: Bearer <token>` nas rotas administrativas
+> (`POST /api/vehicles`, `DELETE /api/vehicles/{id}`, `GET /api/test-drives` e
+> `GET /api/leads`). Sem `ADMIN_TOKEN`, o sistema roda em modo demonstração aberto.
 
 ## Autor
 
 Desenvolvido por **Guilherme Broggio Sousa** ([@Morgadoxss](https://github.com/Morgadoxss)),
 estudante de Análise e Desenvolvimento de Sistemas (ADS) na UMC.
 
-**Site:** https://concessionaria-971d.onrender.com
+**Site:** https://morgadoxss.github.io/concessionaria/
