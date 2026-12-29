@@ -1,5 +1,9 @@
 # AutoPrime Veículos — Concessionária
 
+> **No ar, testável agora (GitHub Pages):** https://morgadoxss.github.io/concessionaria/ · **Portfólio:** https://morgadoxss.github.io/portfolio/ · **Autor:** Guilherme Broggio Sousa ([@Morgadoxss](https://github.com/Morgadoxss))
+
+![Tela real do AutoPrime Veículos](docs/preview.jpg)
+
 Site de concessionária de veículos seminovos que refiz a partir de um projeto
 meu de faculdade, com visual profissional e arquitetura multi-linguagem,
 usando as tecnologias que estudo e coloco no meu currículo: React e
@@ -8,6 +12,12 @@ TypeScript no front-end, Python no back-end e SQL no banco de dados.
 **Demonstração:** catálogo com busca e filtros, detalhe do veículo, simulador de
 financiamento, agendamento de test drive, formulário de interesse e área de
 estoque com cadastro e remoção de veículos.
+
+## Estudo de caso
+
+- **Problema:** um projeto de concessionária da faculdade (ADS/UMC) era apenas um conjunto de telas estáticas, sem filtragem combinável, simulação de financiamento, persistência SQL ou gestão de estoque.
+- **O que eu fiz:** refiz o sistema de forma full-stack: front-end em React + TypeScript (catálogo, filtros, simulador de financiamento e agendamento de test drive) integrado a back-end em Python/FastAPI e banco SQL (SQLite).
+- **Resultado:** concessionária interativa no ar no GitHub Pages, testável agora no catálogo, simulador e estoque — comprovando integração full-stack entre React/TypeScript, Python e SQL.
 
 ## Arquitetura
 
@@ -74,9 +84,9 @@ Para desenvolver o front com hot reload, rode o Vite em outro terminal
 
 ## Deploy
 
-`render.yaml` pronto para o Render (plano free): o build instala as
-dependências Python, compila o front-end e sobe o `uvicorn` na porta `$PORT`,
-com health check em `/api/health`.
+O site ativo está publicado no **GitHub Pages** em https://morgadoxss.github.io/concessionaria/.
+
+Para rodar a API Python/FastAPI com servidor próprio, o repositório mantém `render.yaml` opcional (plano free): o build instala as dependências Python, compila o front-end e sobe o `uvicorn` na porta `$PORT`, com health check em `/api/health`.
 
 > Observação: no plano free do Render o disco é efêmero, então o SQLite volta
 > ao estoque de demonstração a cada restart do serviço.
@@ -86,4 +96,4 @@ com health check em `/api/health`.
 Desenvolvido por **Guilherme Broggio Sousa** ([@Morgadoxss](https://github.com/Morgadoxss)),
 estudante de Análise e Desenvolvimento de Sistemas (ADS) na UMC.
 
-**Site:** https://concessionaria-971d.onrender.com
+**Site (GitHub Pages):** https://morgadoxss.github.io/concessionaria/
