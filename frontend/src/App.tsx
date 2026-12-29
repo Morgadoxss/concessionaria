@@ -480,7 +480,7 @@ export default function App() {
             <p className="font-bold uppercase tracking-wide text-white/50">Tecnologia</p>
             <p className="mt-2 leading-relaxed text-white/75">
               Front-end em React + TypeScript, API em Python (FastAPI) e banco de dados
-              SQL. Projeto de vitrine de Guilherme Broggio Sousa (Morgadoxss).
+              SQL. Projeto de vitrine de Guilherme Broggio Sousa (Morgadoxss). Demonstração — catálogo de exemplo.
             </p>
           </div>
         </div>
